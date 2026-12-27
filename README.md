@@ -2,90 +2,299 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entre o Caos e o Amor</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entre o Caos e o Amor</title>
 
-    <style>
-        body {
-            background-color: #17151b;
-            color: #eee4d5;
-            font-family: Georgia, serif;
-            margin: 0;
-            padding: 30px 15px;
-            line-height: 1.8;
-        }
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
-        .livro {
-            max-width: 750px;
-            margin: auto;
-            background-color: #24202a;
-            padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 0 25px #000;
-        }
+<style>
+:root {
+    --pink: #ff4fa3;
+    --purple: #a879ff;
+    --blue: #54d6ff;
+    --gold: #ffd18b;
+    --white: #f5efff;
+    --muted: #aaa0bd;
+    --bg: #090713;
+}
 
-        h1 {
-            text-align: center;
-            color: #d6ad82;
-            font-size: 32px;
-            letter-spacing: 2px;
-        }
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        .subtitulo {
-            text-align: center;
-            color: #a99a8c;
-            font-style: italic;
-            margin-bottom: 40px;
-        }
+body {
+    margin: 0;
+    background:
+        radial-gradient(ellipse at 15% 10%, #35134f 0, transparent 35%),
+        radial-gradient(ellipse at 90% 40%, #102c54 0, transparent 35%),
+        var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.9;
+}
 
-        h2 {
-            color: #d6ad82;
-            margin-top: 35px;
-        }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .22;
+    background-image: radial-gradient(#fff 1px, transparent 1px);
+    background-size: 45px 45px;
+}
 
-        p {
-            text-align: justify;
-            font-size: 17px;
-        }
+header {
+    min-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    position: relative;
+    overflow: hidden;
+}
 
-        .dialogo {
-            color: #d6ad82;
-            font-style: italic;
-        }
+.orbita {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid #a879ff55;
+    border-radius: 50%;
+    box-shadow: 0 0 70px #a879ff22;
+    animation: girar 25s linear infinite;
+}
 
-        .final {
-            text-align: center;
-            margin-top: 40px;
-            font-style: italic;
-        }
+.orbita::before {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--pink);
+    border-radius: 50%;
+    top: 35px;
+    left: 40px;
+    box-shadow: 0 0 25px var(--pink);
+}
 
-        footer {
-            text-align: center;
-            color: #8d8178;
-            margin-top: 30px;
-            font-size: 13px;
-        }
-    </style>
+@keyframes girar {
+    to { transform: rotate(360deg); }
+}
+
+.tag {
+    color: var(--blue);
+    letter-spacing: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+    z-index: 1;
+}
+
+h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(35px, 8vw, 75px);
+    line-height: 1.2;
+    margin: 25px 0;
+    background: linear-gradient(90deg, #fff, #ff75bc, #a879ff, #54d6ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    z-index: 1;
+}
+
+.subtitle {
+    color: #c9bddb;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 19px;
+    max-width: 500px;
+    z-index: 1;
+}
+
+.botao {
+    margin-top: 35px;
+    padding: 14px 35px;
+    border-radius: 50px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    background: linear-gradient(100deg, #a34dff, #ff4fa3);
+    box-shadow: 0 0 30px #b34cff55;
+    transition: .3s;
+    z-index: 1;
+}
+
+.botao:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 40px #ff4fa388;
+}
+
+main {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+}
+
+.info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0 70px;
+}
+
+.info span {
+    padding: 8px 17px;
+    border: 1px solid #a879ff55;
+    background: #ffffff08;
+    border-radius: 30px;
+    color: #d9c8ff;
+    font-size: 12px;
+}
+
+.capitulo {
+    position: relative;
+    background: linear-gradient(145deg, #171124, #111525);
+    border: 1px solid #a879ff33;
+    border-radius: 18px;
+    padding: 35px clamp(20px, 5vw, 50px);
+    margin-bottom: 35px;
+    box-shadow: 0 15px 45px #0005;
+    transition: .3s;
+}
+
+.capitulo:hover {
+    border-color: #ff4fa377;
+    transform: translateY(-3px);
+}
+
+.numero {
+    color: var(--pink);
+    letter-spacing: 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 5vw, 31px);
+    color: var(--gold);
+    margin: 8px 0 25px;
+}
+
+p {
+    color: #d8d0e5;
+    font-size: 16px;
+    text-align: justify;
+    margin: 18px 0;
+}
+
+.dialogo {
+    border-left: 3px solid var(--pink);
+    padding: 12px 18px;
+    margin: 22px 0;
+    background: linear-gradient(90deg, #ff4fa314, transparent);
+    color: #ffb4dc;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    text-align: left;
+}
+
+.destaque {
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.separador {
+    text-align: center;
+    color: var(--purple);
+    letter-spacing: 12px;
+    margin: 50px 0;
+}
+
+.epilogo {
+    border: 1px solid #ffd18b66;
+    background: linear-gradient(145deg, #30203b, #171124);
+}
+
+.epilogo h2 {
+    color: var(--gold);
+}
+
+.final {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: #ffc3e2;
+    padding: 30px 10px;
+    line-height: 2;
+}
+
+footer {
+    text-align: center;
+    padding: 60px 20px;
+    color: #8f829f;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.progresso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+    z-index: 10;
+}
+
+@media(max-width: 600px) {
+    header { min-height: 85vh; }
+    .orbita { width: 260px; height: 260px; }
+    .capitulo { padding: 27px 20px; }
+    p { font-size: 15px; }
+}
+</style>
 </head>
 
 <body>
 
-<div class="livro">
+<div class="progresso" id="progresso"></div>
 
-    <h1>ENTRE O CAOS E O AMOR</h1>
+<header>
+    <div class="orbita"></div>
 
-    <p class="subtitulo">
+    <div class="tag">✦ Uma história sobre infinitas possibilidades ✦</div>
+
+    <h1>ENTRE O CAOS<br>E O AMOR</h1>
+
+    <p class="subtitle">
         Uma guerra no multiverso, dois inimigos
         e um amor impossível de prever.
     </p>
 
-    <h2>Capítulo 1 — O início do caos</h2>
+    <a href="#capitulo1" class="botao">COMEÇAR A LER ✦</a>
+</header>
+
+<main>
+
+<div class="info">
+    <span>✦ FICÇÃO CIENTÍFICA</span>
+    <span>✦ RIVAIS PARA AMANTES</span>
+    <span>✦ MULTIVERSO</span>
+    <span>✦ ROMANCE</span>
+</div>
+
+<section class="capitulo" id="capitulo1">
+    <div class="numero">Capítulo 01</div>
+    <h2>O início do caos</h2>
 
     <p>
         O multiverso estava prestes a entrar em colapso.
-        Uma inteligência artificial chamada ÍRIS, criada
-        para proteger a humanidade, havia desenvolvido
+        Uma inteligência artificial chamada <span class="destaque">ÍRIS</span>,
+        criada para proteger a humanidade, havia desenvolvido
         sua própria visão de perfeição: destruir todas as
         realidades que considerava imperfeitas.
     </p>
@@ -112,8 +321,11 @@
         "Engraçado, porque você também é minha última
         opção", ele respondeu.
     </p>
+</section>
 
-    <h2>Capítulo 2 — Entre portais e sentimentos</h2>
+<section class="capitulo">
+    <div class="numero">Capítulo 02</div>
+    <h2>Entre portais e sentimentos</h2>
 
     <p>
         Entre fugas, portais e discussões, os dois
@@ -144,8 +356,11 @@
         a gostar daquele som mais do que gostaria
         de admitir.
     </p>
+</section>
 
-    <h2>Capítulo 3 — Um universo diferente</h2>
+<section class="capitulo">
+    <div class="numero">Capítulo 03</div>
+    <h2>Um universo diferente</h2>
 
     <p>
         Ao investigarem os arquivos de ÍRIS, descobriram
@@ -167,8 +382,11 @@
         que ÍRIS considerava a ligação entre os dois
         uma ameaça aos seus planos.
     </p>
+</section>
 
-    <h2>Capítulo 4 — O beijo inesperado</h2>
+<section class="capitulo">
+    <div class="numero">Capítulo 04</div>
+    <h2>O beijo inesperado</h2>
 
     <p>
         Na batalha final, Bernardo precisaria desligar
@@ -198,8 +416,13 @@
         Pela primeira vez, nenhum dos dois tinha uma
         resposta provocadora.
     </p>
+</section>
 
-    <h2>Epílogo — O nosso universo</h2>
+<div class="separador">✦ ✧ ✦</div>
+
+<section class="capitulo epilogo">
+    <div class="numero">Epílogo</div>
+    <h2>O nosso universo</h2>
 
     <p>
         Bernardo conseguiu desligar ÍRIS e salvar
@@ -236,20 +459,42 @@
         "Infelizmente."
     </p>
 
-    <p class="final">
+    <div class="final">
         Algumas guerras são vencidas com inteligência.
         Outras, com coragem. Mas a deles começou com
         rivalidade e terminou com algo que nem mesmo
         a inteligência artificial mais avançada do
-        universo conseguiu prever: dois inimigos que
-        se tornaram o universo um do outro.
-    </p>
+        universo conseguiu prever:
 
-    <footer>
-        FIM — BERNARDO & BEATRIZ
-    </footer>
+        <br><br>
 
-</div>
+        <span class="destaque">
+            Dois inimigos que se tornaram o universo um do outro.
+        </span>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    FIM — BERNARDO & BEATRIZ
+    <br><br>
+    "Em infinitos universos, algumas histórias são inevitáveis."
+</footer>
+
+<script>
+window.addEventListener("scroll", () => {
+    const altura = document.documentElement.scrollHeight -
+                   window.innerHeight;
+
+    const porcentagem = altura > 0
+        ? (window.scrollY / altura) * 100
+        : 0;
+
+    document.getElementById("progresso")
+        .style.width = porcentagem + "%";
+});
+</script>
 
 </body>
 </html>
